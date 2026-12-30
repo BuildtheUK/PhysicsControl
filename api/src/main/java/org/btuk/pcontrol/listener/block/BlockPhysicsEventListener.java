@@ -2,6 +2,7 @@ package org.btuk.pcontrol.listener.block;
 
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.type.HangingSign;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockPhysicsEvent;
 import org.btuk.pcontrol.PhysicsListener;
@@ -57,6 +58,16 @@ public class BlockPhysicsEventListener extends PhysicsListener {
         if (trigger != null) {
             this.data.cancelIfDisabled(event, trigger);
             return;
+        }
+
+        // Ceiling hanging signs are the only controlled blocks that are supported from above.
+        sourceRelative = source.getRelative(BlockFace.DOWN);
+        if (sourceRelative.getBlockData() instanceof HangingSign) {
+            trigger = this.rulesBlockPhysicsEventFrom.findTrigger(sourceRelative.getType());
+            if (trigger != null) {
+                this.data.cancelIfDisabled(event, trigger);
+                return;
+            }
         }
 
         for (BlockFace face : LocationUtils.NSWE_FACES) {
