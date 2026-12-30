@@ -123,6 +123,8 @@ rails:
 torches:
   - 'torch'
   - '1.13+ wall_torch'
+  - '26.1.2+ copper_torch'
+  - '26.1.2+ copper_wall_torch'
 redstone_torches:
   - '1.13+ redstone_torch'
   - '1.13+ redstone_wall_torch'
